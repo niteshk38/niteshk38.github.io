@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitesh Kumar | Senior SDET — Software Development Engineer in Test</title>
+<meta name="description" content="Portfolio of Nitesh Kumar, Senior SDET with 8+ years of experience in test automation, API validation, and quality engineering for large-scale distributed systems. Based in Bengaluru, India.">
+<meta name="keywords" content="software engineer, SDET, test automation, Java, Selenium, API testing, Bengaluru, QA engineer">
+<meta property="og:title" content="Nitesh Kumar | Senior SDET">
+<meta property="og:description" content="8+ years in test automation, API validation, and quality engineering for large-scale distributed systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://niteshk38.github.io">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0A09'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23F59E0B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: hsl(20 14% 4%);
+    --fg: hsl(40 20% 95%);
+    --muted: hsl(40 10% 55%);
+    --secondary: hsl(20 10% 12%);
+    --secondary-fg: hsl(40 20% 85%);
+    --border: hsl(40 10% 18%);
+    --gold: hsl(38 92% 50%);
+    --gold-soft: hsl(38 60% 70%);
+    --grad-gold: linear-gradient(135deg, hsl(38 92% 50%), hsl(28 90% 45%));
+    --grad-card: linear-gradient(145deg, hsl(20 10% 10%), hsl(20 10% 6%));
+    --shadow-gold: 0 0 60px hsl(38 92% 50% / .15);
+    --display: 'Playfair Display', Georgia, serif;
+    --body: 'Inter', system-ui, sans-serif;
+    --radius: .5rem;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--fg);font-family:var(--body);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:hsl(38 92% 50% / .25)}
+  img,svg{display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:96px 0;scroll-margin-top:88px}
+  @media(min-width:768px){section{padding:128px 0}}
+  .alt{background:hsl(20 10% 12% / .3)}
+
+  .eyebrow{
+    display:inline-block;color:var(--gold);font-size:13px;font-weight:500;
+    letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;
+  }
+  h2{
+    font-family:var(--display);font-weight:700;color:var(--fg);
+    font-size:clamp(2.25rem,5vw,3rem);line-height:1.15;
+  }
+  .text-gradient{
+    background:var(--grad-gold);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .section-head{max-width:768px;margin:0 auto 64px;text-align:center}
+
+  .card{
+    background:var(--grad-card);
+    border:1px solid hsl(40 10% 18% / .5);
+    border-radius:16px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .card:hover{border-color:hsl(38 92% 50% / .3);transform:translateY(-4px)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:15px;border-radius:var(--radius);
+    padding:14px 32px;transition:all .3s ease;white-space:nowrap;
+  }
+  .btn-gold{
+    background:var(--grad-gold);color:hsl(20 14% 4%);
+    box-shadow:0 0 0 hsl(38 92% 50% / 0);
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px hsl(38 92% 50% / .35)}
+  .btn-outline{
+    border:1px solid hsl(38 92% 50% / .5);color:var(--gold);
+  }
+  .btn-outline:hover{background:hsl(38 92% 50% / .1);border-color:var(--gold)}
+  .btn-sm{padding:9px 20px;font-size:14px}
+
+  /* ---------- navigation ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:hsl(20 14% 4% / .8);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom-color:hsl(40 10% 18% / .5);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo{font-family:var(--display);font-size:24px;font-weight:700;transition:color .3s}
+  .logo:hover{color:var(--gold)}
+  .logo span{color:var(--gold)}
+  .nav-links{display:none;align-items:center;gap:32px}
+  .nav-links a:not(.btn){
+    position:relative;font-size:14px;color:var(--muted);transition:color .3s;
+  }
+  .nav-links a:not(.btn)::after{
+    content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;
+    background:var(--gold);transition:width .3s;
+  }
+  .nav-links a:not(.btn):hover{color:var(--fg)}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .menu-btn{display:block;padding:8px}
+  @media(min-width:768px){.nav-links{display:flex}.menu-btn{display:none}}
+  .mobile-menu{
+    display:none;position:absolute;top:80px;left:0;right:0;
+    background:hsl(20 14% 4% / .95);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu .inner{padding:32px 24px;display:flex;flex-direction:column;gap:24px}
+  .mobile-menu a:not(.btn){font-size:18px;color:var(--muted)}
+  .mobile-menu a:not(.btn):hover{color:var(--fg)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    justify-content:center;overflow:hidden;padding:120px 0 80px;
+  }
+  .orb{
+    position:absolute;width:384px;height:384px;border-radius:50%;
+    background:hsl(38 92% 50% / .05);filter:blur(64px);
+    animation:pulseGlow 5s ease-in-out infinite;
+  }
+  .orb-1{top:25%;left:-128px}
+  .orb-2{bottom:25%;right:-128px;animation-delay:1.5s}
+  @keyframes pulseGlow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+  .ring{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    border-radius:50%;pointer-events:none;
+  }
+  .ring-1{width:800px;height:800px;border:1px solid hsl(40 10% 18% / .2)}
+  .ring-2{width:600px;height:600px;border:1px solid hsl(40 10% 18% / .1)}
+  .hero-content{position:relative;z-index:10;max-width:896px;margin:0 auto;text-align:center}
+  .hero-greeting{color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);letter-spacing:.02em;margin-bottom:16px}
+  h1{
+    font-family:var(--display);font-weight:700;letter-spacing:-.01em;
+    font-size:clamp(3rem,10vw,6rem);line-height:1.05;margin-bottom:24px;
+  }
+  .hero-title{color:var(--muted);font-size:clamp(1.25rem,3vw,1.85rem);margin-bottom:32px}
+  .hero-desc{
+    color:var(--muted);max-width:640px;margin:0 auto 48px;
+    font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.75;
+  }
+  .hero-ctas{display:flex;flex-direction:column;gap:16px;justify-content:center;align-items:center}
+  @media(min-width:640px){.hero-ctas{flex-direction:row}}
+  .scroll-hint{
+    position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--muted);font-size:13px;letter-spacing:.15em;text-transform:uppercase;
+    transition:color .3s;z-index:10;
+  }
+  .scroll-hint:hover{color:var(--gold)}
+  .scroll-hint svg{animation:bounce 1.6s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* hero entrance */
+  .fade-up{opacity:0;animation:fadeUp .8s ease-out forwards}
+  .d-100{animation-delay:.1s}.d-200{animation-delay:.2s}.d-300{animation-delay:.3s}
+  .d-400{animation-delay:.4s}.d-500{animation-delay:.5s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;gap:64px;align-items:center}
+  @media(min-width:1024px){.about-grid{grid-template-columns:1fr 1fr}}
+  .about-text p{color:var(--muted);line-height:1.75;margin-bottom:16px}
+  .about-text h2{margin-bottom:24px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .stat-card{padding:24px 12px;text-align:center}
+  .stat-card .num{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(2rem,4vw,3rem);margin-bottom:8px;
+  }
+  .stat-card .lbl{color:var(--muted);font-size:13.5px;line-height:1.4}
+
+  /* ---------- experience ---------- */
+  .timeline{position:relative;max-width:896px;margin:0 auto}
+  .timeline::before{
+    content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--border);
+  }
+  @media(min-width:768px){.timeline::before{left:32px}}
+  .exp{position:relative;padding-left:48px;margin-bottom:48px}
+  .exp:last-child{margin-bottom:0}
+  @media(min-width:768px){.exp{padding-left:80px}}
+  .exp-dot{
+    position:absolute;left:8px;top:28px;width:16px;height:16px;border-radius:50%;
+    background:var(--gold);transform:translateX(-50%);z-index:5;
+    box-shadow:0 0 24px hsl(38 92% 50% / .6);
+  }
+  @media(min-width:768px){.exp-dot{left:32px}}
+  .exp-card{padding:28px}
+  .exp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+  .exp-meta svg{color:var(--gold)}
+  .exp-period{color:var(--gold);font-size:14px}
+  .exp-tag{
+    margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.08em;
+    color:var(--gold);background:hsl(38 92% 50% / .1);
+    border:1px solid hsl(38 92% 50% / .25);
+    padding:4px 12px;border-radius:999px;
+  }
+  .exp h3{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:4px}
+  .exp-company{color:var(--gold-soft);font-size:14px;margin-bottom:12px}
+  .exp-desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-bottom:16px}
+  .exp ul{list-style:none;display:grid;gap:8px}
+  .exp li{
+    color:var(--muted);font-size:14.5px;line-height:1.65;
+    display:flex;align-items:flex-start;gap:10px;
+  }
+  .exp li::before{content:"•";color:var(--gold);line-height:1.65}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;gap:24px;max-width:1120px;margin:0 auto 64px}
+  @media(min-width:768px){.skills-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.skills-grid{grid-template-columns:repeat(3,1fr)}}
+  .skill-card{padding:24px}
+  .skill-card .icon{color:var(--gold);margin-bottom:16px;transition:transform .3s}
+  .skill-card:hover .icon{transform:scale(1.1)}
+  .skill-card h3{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:12px;color:var(--secondary-fg);
+    background:hsl(20 10% 12% / .8);
+    padding:5px 12px;border-radius:999px;
+  }
+  .other-skills{max-width:896px;margin:0 auto;text-align:center}
+  .other-skills h3{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:32px}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pill{
+    font-size:14px;color:var(--secondary-fg);
+    border:1px solid var(--border);background:hsl(20 10% 12% / .5);
+    padding:12px 24px;border-radius:999px;
+    transition:border-color .3s,color .3s;
+  }
+  .pill:hover{border-color:hsl(38 92% 50% / .5);color:var(--gold)}
+
+  /* ---------- education & more ---------- */
+  .edu-grid{display:grid;gap:24px;max-width:896px;margin:0 auto}
+  @media(min-width:768px){.edu-grid{grid-template-columns:repeat(3,1fr)}}
+  .edu-card{padding:24px}
+  .icon-circle{
+    width:48px;height:48px;border-radius:50%;
+    background:hsl(38 92% 50% / .1);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);margin-bottom:16px;flex-shrink:0;
+  }
+  .edu-card h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:14px}
+  .edu-card .hl{color:var(--gold-soft);font-size:14px;margin-bottom:4px}
+  .edu-card .sub{color:var(--muted);font-size:14px;margin-bottom:4px}
+  .edu-card .xs{color:var(--muted);font-size:12px}
+  .edu-card .row{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;transition:color .3s}
+  .edu-card .row:hover{color:var(--gold)}
+  .edu-card .row svg{color:var(--gold)}
+  .edu-card .stack{display:grid;gap:12px}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;gap:32px;max-width:896px;margin:0 auto}
+  @media(min-width:768px){.contact-grid{grid-template-columns:1fr 1fr}}
+  .contact-card{padding:32px}
+  .contact-card h3{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:24px}
+  .contact-row{display:flex;align-items:center;gap:16px;color:var(--muted);transition:color .3s}
+  .contact-row + .contact-row{margin-top:24px}
+  .contact-row:hover{color:var(--gold)}
+  .contact-row .lbl{font-size:13px;color:var(--muted)}
+  .contact-row .val{color:var(--fg);font-size:15px;word-break:break-word}
+  .socials{display:grid;gap:14px}
+  .social-btn{
+    display:flex;align-items:center;gap:14px;
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 18px;font-size:15px;color:var(--secondary-fg);
+    transition:border-color .3s,color .3s,transform .3s;
+  }
+  .social-btn:hover{border-color:hsl(38 92% 50% / .5);color:var(--gold);transform:translateY(-2px)}
+  .social-btn svg{color:var(--gold)}
+  .contact-cta{margin-top:24px;width:100%}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid hsl(40 10% 18% / .5);padding:40px 0}
+  .foot-inner{
+    display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;
+  }
+  @media(min-width:768px){.foot-inner{flex-direction:row;justify-content:space-between;text-align:left}}
+  .foot-inner .logo{font-size:20px}
+  .foot-copy{color:var(--muted);font-size:13px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .fade-up,.reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav id="nav" aria-label="Main">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">NK<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold btn-sm" href="mailto:niteshk38@gmail.com">Hire Me</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <svg id="iconMenu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      <svg id="iconX" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="inner">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold" href="mailto:niteshk38@gmail.com">Hire Me</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="ring ring-1" aria-hidden="true"></div>
+    <div class="ring ring-2" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <p class="hero-greeting fade-up">Hello, I'm</p>
+      <h1 class="fade-up d-100">Nitesh <span class="text-gradient">Kumar</span></h1>
+      <p class="hero-title fade-up d-200">Senior Software Development Engineer in Test</p>
+      <p class="hero-desc fade-up d-300">
+        SDET with 8+ years of experience in automation testing, API validation, and quality
+        engineering for large-scale distributed systems. Currently driving quality at Snabbit.
+        Based in Bengaluru, India.
+      </p>
+      <div class="hero-ctas fade-up d-400">
+        <a class="btn btn-gold" href="#about">Explore My Work</a>
+        <a class="btn btn-outline" href="#contact">Get In Touch</a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-hint fade-up d-500">
+      <span>Scroll</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </a>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <span class="eyebrow">About Me</span>
+          <h2>Quality <span class="text-gradient">Engineering</span></h2>
+          <p>
+            I'm a Senior SDET with 8+ years of experience building scalable automation
+            frameworks in Java and Python, validating APIs and backends, and owning quality
+            end-to-end for high-scale distributed systems — from ride pricing at OLA to
+            on-demand services at Snabbit.
+          </p>
+          <p>
+            I integrate automation deep into CI/CD pipelines, apply AI-assisted testing to
+            accelerate regression design and debugging, and partner closely with engineering
+            and product teams to ship reliable releases in fast-paced environments.
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div class="card stat-card">
+            <div class="num text-gradient">8+</div>
+            <div class="lbl">Years Experience</div>
+          </div>
+          <div class="card stat-card">
+            <div class="num text-gradient">95%</div>
+            <div class="lbl">Test Coverage</div>
+          </div>
+          <div class="card stat-card">
+            <div class="num text-gradient">60%</div>
+            <div class="lbl">Reduced Manual Testing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Experience</span>
+        <h2>Where I've <span class="text-gradient">Worked</span></h2>
+      </div>
+
+      <div class="timeline">
+
+        <article class="exp reveal">
+          <span class="exp-dot" aria-hidden="true"></span>
+          <div class="card exp-card">
+            <div class="exp-meta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span class="exp-period">Mar 2026 — Present</span>
+              <span class="exp-tag">CURRENT</span>
+            </div>
+            <h3>Senior SDET (QA-II)</h3>
+            <p class="exp-company">Snabbit · Bengaluru</p>
+            <p class="exp-desc">Driving end-to-end quality for Snabbit's on-demand services platform across API, backend, and mobile.</p>
+            <ul>
+              <li>Designed and maintained scalable automation frameworks for API, backend, and mobile testing in Java/Python, reducing regression execution time by 30%</li>
+              <li>Automated end-to-end functional, regression, and integration scenarios for critical business workflows</li>
+              <li>Integrated automation suites with CI/CD pipelines for faster, more reliable releases with improved test visibility</li>
+              <li>Applied GenAI-assisted testing — LLM-based script generation, structured test-case tooling, and intelligent failure analysis — improving automation coverage by 30%</li>
+              <li>Validated critical business flows including onboarding, payouts, pricing, and lifecycle management</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp reveal">
+          <span class="exp-dot" aria-hidden="true"></span>
+          <div class="card exp-card">
+            <div class="exp-meta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span class="exp-period">Oct 2025 — Apr 2026</span>
+            </div>
+            <h3>SDET (Freelance)</h3>
+            <p class="exp-company">Rahul Shetty Academy — TechSmartHire</p>
+            <p class="exp-desc">Built an end-to-end automation test strategy from scratch for a fast-moving hiring-tech startup.</p>
+            <ul>
+              <li>Collaborated directly with founders and product leads to design and execute UI + API automation strategy</li>
+              <li>Built dynamic validation suites with Java, Selenium, TestNG, and RestAssured protecting core hiring, assessment, and admin workflows</li>
+              <li>Leveraged AI-assisted testing utilities to optimize regression suites and improve debugging efficiency</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp reveal">
+          <span class="exp-dot" aria-hidden="true"></span>
+          <div class="card exp-card">
+            <div class="exp-meta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span class="exp-period">Feb 2024 — Jun 2025</span>
+            </div>
+            <h3>SDET — II</h3>
+            <p class="exp-company">OLA · Bengaluru</p>
+            <p class="exp-desc">Primary quality owner for high-scale distributed services: Pricing, Peak Pricing, Location Signals, and Allocation.</p>
+            <ul>
+              <li>Led and mentored a 5-member QA team, aligning automation roadmaps, framework scalability objectives, and production quality gates</li>
+              <li>Re-engineered core automation frameworks in Java and TestNG, driving a 60% reduction in manual testing overhead</li>
+              <li>Expanded regression coverage from 75% to 95%, with a measurable decline in post-release production defects</li>
+              <li>Embedded testing workflows into Jenkins CI/CD pipelines for automated, hands-off deployment validation</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp reveal">
+          <span class="exp-dot" aria-hidden="true"></span>
+          <div class="card exp-card">
+            <div class="exp-meta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span class="exp-period">Mar 2020 — Jan 2024</span>
+            </div>
+            <h3>SDET — I</h3>
+            <p class="exp-company">OLA · Bengaluru</p>
+            <p class="exp-desc">Owned and automated test coverage for Pricing and Peak Pricing modules.</p>
+            <ul>
+              <li>Developed automated and manual test cases using Java, TestNG, RestAssured, and Postman</li>
+              <li>Stabilized pricing releases by improving regression depth and automation reliability</li>
+              <li>Integrated automation with Jenkins pipelines, improving CI reliability</li>
+              <li>Refactored legacy test scripts, reducing flakiness and improving maintainability</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp reveal">
+          <span class="exp-dot" aria-hidden="true"></span>
+          <div class="card exp-card">
+            <div class="exp-meta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span class="exp-period">Apr 2018 — Feb 2020</span>
+            </div>
+            <h3>QA Support Engineer</h3>
+            <p class="exp-company">NestAway Technologies</p>
+            <p class="exp-desc">Functional, regression, and exploratory testing across web, mobile, and API layers.</p>
+            <ul>
+              <li>Authored and maintained test cases and defect reports in Jira with clear reproduction steps</li>
+              <li>Built API/UI automation (Java, RestAssured, TestNG) and integrated suites into CI/CD pipelines</li>
+              <li>Supported release sign-off via smoke testing, post-deploy validation, and RCA-driven regression updates</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Skills</span>
+        <h2>Technical <span class="text-gradient">Expertise</span></h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card skill-card reveal">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2v6.5L19 16a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 16l4.5-7.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></div>
+          <h3>Testing &amp; QA</h3>
+          <div class="chips"><span class="chip">Test Automation</span><span class="chip">Functional Testing</span><span class="chip">Regression Testing</span><span class="chip">API Testing</span><span class="chip">TestNG</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">Cypress</span><span class="chip">Playwright</span><span class="chip">Appium</span></div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Programming</h3>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">OOP</span><span class="chip">Data Structures &amp; Algorithms</span></div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <h3>Automation Tools</h3>
+          <div class="chips"><span class="chip">Selenium WebDriver</span><span class="chip">RestAssured</span><span class="chip">Postman</span><span class="chip">Maven</span><span class="chip">Git</span><span class="chip">AI-assisted Testing</span></div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div>
+          <h3>Frameworks</h3>
+          <div class="chips"><span class="chip">Hybrid Frameworks</span><span class="chip">POM (Page Object Model)</span><span class="chip">BDD (Cucumber)</span><span class="chip">TestNG Framework</span></div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
+          <h3>CI/CD &amp; DevOps</h3>
+          <div class="chips"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">AWS (EC2, S3)</span></div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <h3>Databases</h3>
+          <div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">ScyllaDB</span></div>
+        </div>
+      </div>
+
+      <div class="other-skills reveal">
+        <h3>Other Skills</h3>
+        <div class="pills">
+          <span class="pill">Agile / Scrum</span>
+          <span class="pill">SDLC / STLC</span>
+          <span class="pill">Jira</span>
+          <span class="pill">Confluence</span>
+          <span class="pill">API Automation</span>
+          <span class="pill">Version Control &amp; Collaboration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION & MORE ================= -->
+  <section id="education" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Background</span>
+        <h2>Education &amp; <span class="text-gradient">More</span></h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="card edu-card reveal">
+          <div class="icon-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <h3>Education</h3>
+          <p class="hl">B.Tech Computer Science Engineering</p>
+          <p class="sub">Christ University, Bengaluru</p>
+          <p class="xs">2018</p>
+        </div>
+
+        <div class="card edu-card reveal">
+          <div class="icon-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h3>Languages</h3>
+          <div class="stack">
+            <div><p class="val" style="font-size:14px">English</p><p class="xs">Native or Bilingual Proficiency</p></div>
+            <div><p class="val" style="font-size:14px">Hindi</p><p class="xs">Native or Bilingual Proficiency</p></div>
+          </div>
+        </div>
+
+        <div class="card edu-card reveal">
+          <h3 style="margin-top:8px">Interests</h3>
+          <div class="stack">
+            <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Photography</span></div>
+            <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg><span>Motorcycling</span></div>
+            <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg><span>Robotics</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Let's <span class="text-gradient">Connect</span></h2>
+        <p style="color:var(--muted);font-size:17px;max-width:640px;margin:24px auto 0;line-height:1.7">
+          I'm always open to discussing new opportunities, collaboration, or just having a
+          chat about test automation and software quality.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-card reveal">
+          <h3>Get In Touch</h3>
+          <a href="mailto:niteshk38@gmail.com" class="contact-row">
+            <div class="icon-circle" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></div>
+            <div><p class="lbl">Email</p><p class="val">niteshk38@gmail.com</p></div>
+          </a>
+          <a href="tel:+917019765283" class="contact-row">
+            <div class="icon-circle" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div><p class="lbl">Phone</p><p class="val">+91 70197 65283</p></div>
+          </a>
+          <div class="contact-row">
+            <div class="icon-circle" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><p class="lbl">Location</p><p class="val">Bengaluru, India</p></div>
+          </div>
+        </div>
+
+        <div class="card contact-card reveal">
+          <h3>Elsewhere</h3>
+          <div class="socials">
+            <a class="social-btn" href="https://www.linkedin.com/in/niteshk38/" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn — /in/niteshk38
+            </a>
+            <a class="social-btn" href="https://github.com/niteshk38" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub — /niteshk38
+            </a>
+            <a class="btn btn-gold contact-cta" href="Resume_Nitesh_Kumar_SDET.pdf" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container foot-inner">
+    <a href="#top" class="logo">NK<span>.</span></a>
+    <p class="foot-copy">© 2026 Nitesh Kumar · Senior SDET · Bengaluru, India</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconMenu = document.getElementById('iconMenu');
+  const iconX = document.getElementById('iconX');
+  const setMenu = (open) => {
+    mobileMenu.classList.toggle('open', open);
+    iconMenu.style.display = open ? 'none' : 'block';
+    iconX.style.display = open ? 'block' : 'none';
+    menuBtn.setAttribute('aria-expanded', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
